@@ -17,7 +17,15 @@ if ! gh auth status >/dev/null 2>&1; then
   gh auth login --git-protocol ssh --web
 fi
 
-if ! gh ssh-key list | grep -Fq "$(awk '{print $2}' "$ssh_key.pub")"; then
+# Listing and adding SSH keys needs the admin:public_key scope
+auth_status=$(gh auth status -h github.com 2>&1)
+if [[ "$auth_status" != *admin:public_key* ]]; then
+  info_echo "Grant GitHub CLI access to SSH keys"
+  gh auth refresh -h github.com -s admin:public_key
+fi
+
+ssh_keys=$(gh ssh-key list)
+if [[ "$ssh_keys" != *"$(awk '{print $2}' "$ssh_key.pub")"* ]]; then
   info_echo "Add SSH key to GitHub"
   gh ssh-key add "$ssh_key.pub" --title "$(scutil --get ComputerName)"
 fi

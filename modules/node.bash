@@ -23,10 +23,10 @@ if ! command -v nvm >/dev/null 2>&1; then
   exit 1
 fi
 
-info_echo "Install and set latest Node.js version as global default Node"
-nvm install node
-nvm use node
-nvm alias default node
+info_echo "Install and set latest Node.js LTS version as global default Node"
+nvm install --lts
+nvm use --lts
+nvm alias default 'lts/*'
 
 info_echo "Enable corepack"
 

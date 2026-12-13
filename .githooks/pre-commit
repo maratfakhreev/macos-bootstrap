@@ -2,4 +2,8 @@
 
 set -eo pipefail
 
-"$(git rev-parse --show-toplevel)/bin/lint"
+# Lint the staged snapshot, not the working tree
+staged=$(mktemp -d)
+trap 'rm -rf "$staged"' EXIT
+git checkout-index --all --prefix="$staged/"
+"$staged/bin/lint"

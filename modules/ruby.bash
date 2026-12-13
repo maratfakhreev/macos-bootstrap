@@ -8,7 +8,7 @@ eval "$(rbenv init -)"
 
 ruby_version="4.0.7"
 
-if ! rbenv versions --bare | grep -qx "$ruby_version"; then
+if ! grep -qx "$ruby_version" <<<"$(rbenv versions --bare)"; then
   info_echo "Install Ruby $ruby_version"
   rbenv install "$ruby_version"
 fi

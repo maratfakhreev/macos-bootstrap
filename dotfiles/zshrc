@@ -1,9 +1,3 @@
-# Zsh configs
-eval "$(starship init zsh)"
-
-source "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
-source "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-
 # Environment and PATH. Login shells already load Homebrew in .zprofile.
 typeset -U PATH path FPATH fpath
 if [[ -z ${HOMEBREW_PREFIX:-} ]]; then
@@ -14,6 +8,14 @@ if [[ -z ${HOMEBREW_PREFIX:-} ]]; then
   fi
 fi
 path=("$HOME/.local/bin" "$HOMEBREW_PREFIX/opt/postgresql@18/bin" $path)
+
+# Prompt and autosuggestions
+if (( $+commands[starship] )); then
+  eval "$(starship init zsh)"
+fi
+if [[ -r $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+  source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+fi
 
 # Shell options and history. Keep macOS history limits and session behavior.
 setopt INTERACTIVE_COMMENTS
@@ -55,4 +57,9 @@ fi
 if [[ -o zle && -t 0 && -z ${ZSH_EXECUTION_STRING:-} ]] && (( $+commands[fzf] )); then
   source <(fzf --zsh)
   # source "/opt/homebrew/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh"
+fi
+
+# Syntax highlighting must load last so it wraps every widget defined above.
+if [[ -r $HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
+  source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 fi
