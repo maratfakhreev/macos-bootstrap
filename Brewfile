@@ -9,13 +9,20 @@ brew "htop"
 brew "imagemagick"
 brew "mole"
 brew "nano"
+brew "opencode"
 brew "openssl"
 brew "overmind"
 brew "postgresql@18", restart_service: true
 brew "redis", restart_service: true
 brew "shellcheck"
 brew "shfmt"
+brew "starship"
+brew "tailscale"
+brew "tuicr"
+brew "vips"
 brew "zoxide"
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
 
 # Node
 brew "nvm"
@@ -41,6 +48,7 @@ cask "spotify"
 cask "tailscale-app"
 cask "transmission"
 cask "vlc"
+cask "yandex"
 cask "yandex-music"
 
 # Messengers
@@ -53,11 +61,12 @@ cask "figma"
 
 # Development
 cask "claude-code"
+cask "codex"
 cask "cursor"
 cask "cyberduck"
 cask "docker-desktop"
-cask "warp"
-cask "zed"
+cask "grok-build-app"
+cask "rex-app"
 
 # Gaming
 cask "steam"
