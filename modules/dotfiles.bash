@@ -3,7 +3,8 @@
 # shellcheck source=functions.bash
 source "$(dirname "${BASH_SOURCE[0]}")/functions.bash"
 
-for dotfile in zshrc zprofile; do
+mkdir -p "$HOME/.config/zsh"
+for dotfile in config/zsh/aliases.zsh config/zsh/functions.zsh zprofile zshrc; do
   source_path="$macos_bootstrap/dotfiles/$dotfile"
   target_path="$HOME/.$dotfile"
 

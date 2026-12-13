@@ -5,15 +5,20 @@ set -eo pipefail
 macos_bootstrap="$(cd "$(dirname "$0")/.." && pwd -P)"
 cd "$macos_bootstrap"
 
-for tool in shfmt shellcheck; do
+for tool in shfmt shellcheck zsh; do
   if ! command -v "$tool" >/dev/null 2>&1; then
-    echo "$tool is not installed. Run: brew bundle --file=\"$macos_bootstrap/Brewfile\"" >&2
+    echo "$tool is required for linting." >&2
     exit 1
   fi
 done
 
+for file in dotfiles/zprofile dotfiles/zshrc dotfiles/config/zsh/*.zsh; do
+  zsh -fn "$file"
+done
+
 files=()
 while IFS= read -r file; do
+  [[ "$file" == *.zsh ]] && continue
   files+=("$file")
 done < <(shfmt -f .)
 
