@@ -62,7 +62,6 @@ cask "figma"
 # Development
 cask "claude-code"
 cask "codex"
-cask "cursor"
 cask "cyberduck"
 cask "docker-desktop"
 cask "grok-build-app"

@@ -1,21 +1,29 @@
-#!/bin/bash
-set -e
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
 
-BACKUP_DIR=~/dev-backups
+root="${HOME:?}/dev-backups"
+backup="$root/ssh"
 
-# Create base folder
-mkdir -p "$BACKUP_DIR"
+if [[ ! -d "$HOME/.ssh" || -L "$root" || -L "$backup" ]]; then
+  echo "Expected ~/.ssh to exist and backup paths to be real directories." >&2
+  exit 1
+fi
 
-echo "🔄 Backing up Cursor settings..."
-mkdir -p "$BACKUP_DIR/cursor"
-cp -r ~/Library/Application\ Support/Cursor/User/* "$BACKUP_DIR/cursor/" || echo "⚠️ No Cursor settings found"
+mkdir -p "$root"
+chmod 700 "$root"
+stage=$(mktemp -d "$root/.ssh.XXXXXXXX")
+trap 'rm -rf "$stage"' EXIT
 
-echo "🔄 Backing up SSH folder..."
-mkdir -p "$BACKUP_DIR/ssh"
-cp -r ~/.ssh/* "$BACKUP_DIR/ssh/" || echo "⚠️ No SSH folder found"
+# Copy links as links and omit runtime sockets and other special files.
+rsync -rltp "$HOME/.ssh/" "$stage/"
+chmod 700 "$stage"
 
-echo "🔄 Backing up .zshrc..."
-mkdir -p "$BACKUP_DIR/zsh"
-cp ~/.zshrc "$BACKUP_DIR/zsh/.zshrc" || echo "⚠️ No .zshrc found"
-
-echo "✅ Backup complete! Files saved to $BACKUP_DIR"
+if [[ -e "$backup" ]]; then
+  previous=$(mktemp -d "$root/previous.XXXXXXXX")
+  mv "$backup" "$previous/ssh"
+  echo "Previous backup saved to $previous/ssh"
+fi
+mv "$stage" "$backup"
+trap - EXIT
+echo "SSH backup saved to $backup"
